@@ -1,3 +1,0 @@
-Earned YOLO
-Earned Pull Shark
-Earned Pair Extraordinaire
