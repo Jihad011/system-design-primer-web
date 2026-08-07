@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import rehypeSlug from 'rehype-slug';
-import { BookOpen, FileText, Settings, Layers, Code, GitBranch, ArrowLeft, Menu, X } from 'lucide-react';
+import { BookOpen, FileText, Settings, Layers, Code, GitBranch, ArrowLeft, Menu, X, Search, Sun, Moon } from 'lucide-react';
 import './index.css';
 
 // Import the README dynamically using Vite's raw import
@@ -15,6 +15,43 @@ function App() {
   const [currentPath, setCurrentPath] = useState(''); // Empty means root
   const [history, setHistory] = useState([]); // To allow going back
   const [isSidebarOpen, setIsSidebarOpen] = useState(false); // Mobile sidebar state
+  const [isLightMode, setIsLightMode] = useState(() => {
+    return localStorage.getItem('theme') === 'light';
+  });
+  const [searchQuery, setSearchQuery] = useState('');
+  const [toc, setToc] = useState([]);
+
+  useEffect(() => {
+    if (isLightMode) {
+      document.body.classList.add('light-mode');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.body.classList.remove('light-mode');
+      localStorage.setItem('theme', 'dark');
+    }
+  }, [isLightMode]);
+
+  const extractTOC = (markdown) => {
+    if (!markdown) return;
+    
+    const headingRegex = /^(#{1,4})\s+(.+)$/gm;
+    const items = [];
+    let match;
+    
+    // Generate slug matching rehype-slug algorithm
+    const slugify = (text) => text.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').replace(/-+$/, '');
+    
+    while ((match = headingRegex.exec(markdown)) !== null) {
+      const level = match[1].length;
+      const text = match[2].trim();
+      items.push({
+        level,
+        text,
+        id: slugify(text)
+      });
+    }
+    setToc(items);
+  };
 
   const loadMarkdown = async (filePath) => {
     try {
@@ -28,6 +65,7 @@ function App() {
       if (response.ok) {
         const text = await response.text();
         setContent(text);
+        extractTOC(text);
         setCurrentPath(filePath);
         window.scrollTo(0, 0);
       } else {
@@ -138,22 +176,42 @@ function App() {
 
       {/* Sidebar Navigation */}
       <div className={`sidebar glass-panel ${isSidebarOpen ? 'open' : ''}`}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3rem' }}>
-          <div className="logo-container animate-slide-in">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+          <div className="logo-container animate-slide-in" style={{ marginBottom: 0 }}>
             <Layers className="logo-icon" size={32} />
-            <h1 className="logo-text nav-text">System<br/>Design</h1>
+            <h1 className="logo-text nav-text" style={{ margin: 0, marginLeft: '0.5rem', background: 'linear-gradient(to right, #38bdf8, #818cf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontSize: '1.2rem', fontWeight: 700 }}>System Design</h1>
           </div>
-          <button 
-            className="menu-toggle" 
-            onClick={() => setIsSidebarOpen(false)}
-            style={{ marginRight: 0, padding: 0 }}
-          >
-            <X size={24} />
-          </button>
+          <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <button 
+              className="theme-toggle" 
+              onClick={() => setIsLightMode(!isLightMode)}
+              title="Toggle Theme"
+            >
+              {isLightMode ? <Moon size={20} /> : <Sun size={20} />}
+            </button>
+            <button 
+              className="menu-toggle" 
+              onClick={() => setIsSidebarOpen(false)}
+              style={{ marginRight: 0, padding: 0 }}
+            >
+              <X size={24} />
+            </button>
+          </div>
         </div>
         
-        <div style={{ marginBottom: '2rem' }}>
-          <p className="nav-title" style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 600, paddingLeft: '1rem', marginBottom: '0.5rem' }}>Navigation</p>
+        <div className="search-container">
+          <Search className="search-icon" />
+          <input 
+            type="text" 
+            className="search-input" 
+            placeholder="Search headings..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </div>
+        
+        <div style={{ marginBottom: '1.5rem' }}>
+          <p className="nav-title" style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 600, paddingLeft: '0.5rem', marginBottom: '0.5rem' }}>Navigation</p>
           <button 
             className={`nav-item ${activeTab === 'readme' ? 'active' : ''}`}
             onClick={() => setActiveTab('readme')}
@@ -177,7 +235,26 @@ function App() {
           </button>
         </div>
         
-        <div style={{ marginTop: 'auto' }}>
+        {toc.length > 0 && (
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+            <p className="nav-title" style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 600, paddingLeft: '0.5rem', marginBottom: '0.5rem' }}>On this page</p>
+            <div className="toc-container" style={{ flex: 1, marginTop: 0 }}>
+              {toc.filter(item => item.text.toLowerCase().includes(searchQuery.toLowerCase())).map((item, index) => (
+                <a 
+                  key={index} 
+                  href={`#${item.id}`} 
+                  className={`toc-item toc-level-${item.level}`}
+                  onClick={(e) => handleLinkClick(e, `#${item.id}`)}
+                  title={item.text}
+                >
+                  {item.text}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+        
+        <div style={{ marginTop: 'auto', paddingTop: '1rem' }}>
           <button className="nav-item" title="Settings">
             <Settings className="nav-icon" /> <span className="nav-text">Settings</span>
           </button>
