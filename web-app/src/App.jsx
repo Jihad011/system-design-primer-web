@@ -210,35 +210,10 @@ function App() {
           />
         </div>
         
-        <div style={{ marginBottom: '1.5rem' }}>
-          <p className="nav-title" style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 600, paddingLeft: '0.5rem', marginBottom: '0.5rem' }}>Navigation</p>
-          <button 
-            className={`nav-item ${activeTab === 'readme' ? 'active' : ''}`}
-            onClick={() => setActiveTab('readme')}
-            title="Primer (README)"
-          >
-            <BookOpen className="nav-icon" /> <span className="nav-text">Primer (README)</span>
-          </button>
-          <button 
-            className={`nav-item ${activeTab === 'solutions' ? 'active' : ''}`}
-            onClick={() => setActiveTab('solutions')}
-            title="Solutions"
-          >
-            <Code className="nav-icon" /> <span className="nav-text">Solutions</span>
-          </button>
-          <button 
-            className={`nav-item ${activeTab === 'contributing' ? 'active' : ''}`}
-            onClick={() => setActiveTab('contributing')}
-            title="Contributing"
-          >
-            <GitBranch className="nav-icon" /> <span className="nav-text">Contributing</span>
-          </button>
-        </div>
-        
         {toc.length > 0 && (
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, marginBottom: '1.5rem' }}>
             <p className="nav-title" style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 600, paddingLeft: '0.5rem', marginBottom: '0.5rem' }}>On this page</p>
-            <div className="toc-container" style={{ flex: 1, marginTop: 0 }}>
+            <div className="toc-container" style={{ flex: 1, marginTop: 0, maxHeight: 'calc(100vh - 350px)' }}>
               {toc.filter(item => item.text.toLowerCase().includes(searchQuery.toLowerCase())).map((item, index) => {
                 // Highlight matching text
                 const highlightText = (text, query) => {
@@ -266,6 +241,31 @@ function App() {
             </div>
           </div>
         )}
+
+        <div style={{ marginBottom: '1rem' }}>
+          <p className="nav-title" style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 600, paddingLeft: '0.5rem', marginBottom: '0.5rem' }}>Navigation</p>
+          <button 
+            className={`nav-item ${activeTab === 'readme' ? 'active' : ''}`}
+            onClick={() => setActiveTab('readme')}
+            title="Primer (README)"
+          >
+            <BookOpen className="nav-icon" /> <span className="nav-text">Primer (README)</span>
+          </button>
+          <button 
+            className={`nav-item ${activeTab === 'solutions' ? 'active' : ''}`}
+            onClick={() => setActiveTab('solutions')}
+            title="Solutions"
+          >
+            <Code className="nav-icon" /> <span className="nav-text">Solutions</span>
+          </button>
+          <button 
+            className={`nav-item ${activeTab === 'contributing' ? 'active' : ''}`}
+            onClick={() => setActiveTab('contributing')}
+            title="Contributing"
+          >
+            <GitBranch className="nav-icon" /> <span className="nav-text">Contributing</span>
+          </button>
+        </div>
         
         <div style={{ marginTop: 'auto', paddingTop: '1rem' }}>
           <button className="nav-item" title="Settings">
