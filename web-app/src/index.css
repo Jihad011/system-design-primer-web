@@ -132,6 +132,10 @@ body {
   transition: width 0.3s ease, left 0.3s ease, padding 0.3s ease;
 }
 
+.sidebar > div {
+  flex-shrink: 0;
+}
+
 .main-content {
   flex: 1;
   display: flex;
