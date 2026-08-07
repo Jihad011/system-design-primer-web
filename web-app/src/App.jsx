@@ -211,9 +211,9 @@ function App() {
         </div>
         
         {toc.length > 0 && (
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, marginBottom: '1.5rem' }}>
+          <div style={{ marginBottom: '1.5rem' }}>
             <p className="nav-title" style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 600, paddingLeft: '0.5rem', marginBottom: '0.5rem' }}>On this page</p>
-            <div className="toc-container" style={{ flex: 1, marginTop: 0, maxHeight: 'calc(100vh - 350px)' }}>
+            <div className="toc-container" style={{ marginTop: 0 }}>
               {toc.filter(item => item.text.toLowerCase().includes(searchQuery.toLowerCase())).map((item, index) => {
                 // Highlight matching text
                 const highlightText = (text, query) => {
