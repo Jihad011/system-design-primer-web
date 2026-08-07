@@ -500,12 +500,12 @@ body {
 }
 
 .search-highlight {
-  background: rgba(14, 165, 233, 0.3); /* primary color with opacity */
-  color: var(--text-primary);
-  border-radius: 2px;
+  background-color: #fbbf24; /* Amber/Yellow 400 */
+  color: #0f172a !important; /* Slate 900 */
+  border-radius: 3px;
   padding: 0 2px;
   font-weight: 700;
-  border-bottom: 1px solid var(--primary-color);
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.5);
 }
 
 /* Table of Contents */
