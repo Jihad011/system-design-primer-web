@@ -239,17 +239,30 @@ function App() {
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
             <p className="nav-title" style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 600, paddingLeft: '0.5rem', marginBottom: '0.5rem' }}>On this page</p>
             <div className="toc-container" style={{ flex: 1, marginTop: 0 }}>
-              {toc.filter(item => item.text.toLowerCase().includes(searchQuery.toLowerCase())).map((item, index) => (
-                <a 
-                  key={index} 
-                  href={`#${item.id}`} 
-                  className={`toc-item toc-level-${item.level}`}
-                  onClick={(e) => handleLinkClick(e, `#${item.id}`)}
-                  title={item.text}
-                >
-                  {item.text}
-                </a>
-              ))}
+              {toc.filter(item => item.text.toLowerCase().includes(searchQuery.toLowerCase())).map((item, index) => {
+                // Highlight matching text
+                const highlightText = (text, query) => {
+                  if (!query) return text;
+                  const parts = text.split(new RegExp(`(${query})`, 'gi'));
+                  return parts.map((part, i) => 
+                    part.toLowerCase() === query.toLowerCase() 
+                      ? <span key={i} className="search-highlight">{part}</span> 
+                      : part
+                  );
+                };
+                
+                return (
+                  <a 
+                    key={index} 
+                    href={`#${item.id}`} 
+                    className={`toc-item toc-level-${item.level}`}
+                    onClick={(e) => handleLinkClick(e, `#${item.id}`)}
+                    title={item.text}
+                  >
+                    {highlightText(item.text, searchQuery)}
+                  </a>
+                );
+              })}
             </div>
           </div>
         )}

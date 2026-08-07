@@ -499,6 +499,15 @@ body {
   height: 18px;
 }
 
+.search-highlight {
+  background: rgba(14, 165, 233, 0.3); /* primary color with opacity */
+  color: var(--text-primary);
+  border-radius: 2px;
+  padding: 0 2px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--primary-color);
+}
+
 /* Table of Contents */
 .toc-container {
   margin-top: 1.5rem;
